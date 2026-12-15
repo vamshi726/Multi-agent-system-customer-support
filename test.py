@@ -1,5 +1,4 @@
+from app.services.llm import respond
 
-from app.db import init
-
-
-init()
+output = respond("You are a helpful assistant.", "What is the capital of France?")
+print(output)
