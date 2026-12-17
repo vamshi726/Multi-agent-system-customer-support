@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir uv \
     && useradd -r -u 10001 atlas
 COPY app ./app
 COPY data ./data
+COPY rails ./rails
 ENV PATH="/srv/.venv/bin:$PATH"
 USER atlas
 EXPOSE 8000
