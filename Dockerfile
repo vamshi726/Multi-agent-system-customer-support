@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir uv \
     && uv sync --locked --no-dev --no-install-project \
     && useradd -r -u 10001 atlas
 COPY app ./app
+COPY data ./data
 ENV PATH="/srv/.venv/bin:$PATH"
 USER atlas
 EXPOSE 8000
