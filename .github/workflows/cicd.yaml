@@ -294,24 +294,20 @@ jobs:
         run: |
           set -euo pipefail
 
-          sleep 10
+          for attempt in $(seq 1 36); do
+            if curl --fail --silent \
+              http://127.0.0.1:8000/api/health \
+              > /dev/null; then
+              echo "Atlas Enterprise AI deployed successfully"
+              exit 0
+            fi
+            sleep 5
+          done
 
-          if ! docker inspect \
-            -f '{{.State.Running}}' \
-            atlas-enterprise-ai | grep -qx true; then
-
-            echo "::error::Container is not running"
-            docker logs --tail 100 atlas-enterprise-ai
-            exit 1
-          fi
-
-          curl --fail --silent --show-error \
-            --retry 5 \
-            --retry-delay 3 \
-            http://127.0.0.1:8000/ \
-            > /dev/null
-
-          echo "Atlas Enterprise AI deployed successfully"
+          echo "::error::Application did not become healthy within 180 seconds"
+          docker inspect atlas-enterprise-ai
+          docker logs --tail 100 atlas-enterprise-ai
+          exit 1
 
       # ----------------------------------------
       # CLEANUP
